@@ -94,7 +94,7 @@ create or replace package body pljson_printer as
       else if (ascii(ch) >= 0 and ascii(ch) < 32) then
              result :=  '\u' || replace(substr(to_char(ascii(ch), 'XXXX'), 2, 4), ' ', '0');
         elsif (ascii_output) then
-             result := replace(asciistr(ch), '\', '\u');
+             result := ch;  /*result := replace(asciistr(ch), '\', '\u');  Need to change the line because of mismatching with Russian alphabet result := ch; */ 
         end if;
       end case;
       return result;
